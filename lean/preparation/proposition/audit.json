@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest positive width gives a single column and the same labeling convention. Width zero is used only in the total natural width definitions, so it cannot affect a limit at infinity.",
+      "clause": "uniform-tableaux",
+      "conclusion": "The real cardinality of the event subtype divided by the real cardinality of the whole tableau type gives uniform probability. The three statistics all use this measure.",
+      "definitions": "The cell subtype uses row indices in a finite initial segment and columns strictly below the width. Strictly monotone bijections to the finite label type are precisely standard tableaux after adding one to each value. Coordinatewise increase is equivalent to row and column increase on a rectangle.",
+      "dependencies": "The finite row and column domains, coordinatewise partial order, strictly monotone equivalence and natural cardinalities supply the whole sample space and event measure.",
+      "hypotheses": "The row lower bound is built into the offset. The paper and displayed assumptions concern positive widths. The Lean definitions extend the sequences to all natural widths for the limits.",
+      "nonvacuity": "A positive-width rectangle has a standard row-major filling, which supplies a tableau and ensures the probability denominator is positive.",
+      "quantifiers": "Every natural offset gives a fixed rectangle with at least two rows. Each positive natural width has its own tableau space and uniform draw.",
+      "scope_and_credit": "This is the fixed-rectangle version of Niu's definition on page one and uniform sampling in Theorem Four. The general fixed-row question is attributed to Niu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width zero the definition returns zero. At any positive width the actual first descent is at least one and at most the width because the preceding entries all fit in the top row.",
+      "clause": "first-descent",
+      "conclusion": "The descent variable agrees with the first position whose successor lies in a strictly lower row. Every earlier label is in the first row and the next label is at the head of the second row.",
+      "definitions": "Index one in the row coordinate and index zero in the column coordinate are the second row and first column. Evaluating the zero-based label there equals the one-based entry minus one.",
+      "dependencies": "The reduction uses increase along each row and down the first column. Niu's Lemma Five gives this identification for three rows, and Question Fifteen explicitly extends the setup.",
+      "hypotheses": "At positive width the first column belongs to the cell subtype. The natural offset guarantees at least two rows, which makes the row index valid.",
+      "nonvacuity": "For example the row-major tableau at positive width has its first descent at the end of the first row, so the statistic is defined on an actual sample.",
+      "quantifiers": "The descent is defined for each tableau at each natural width and for each natural offset of the row count. At positive width the second row exists for every offset.",
+      "scope_and_credit": "The statistic is Niu's first descent from Section Two. Adding one recovers the one-based entry used for the parity event.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At threshold zero the event is certain and the displayed tail is one. A positive width smaller than the threshold gives an empty event and eventually every fixed threshold is within the width.",
+      "clause": "tail-limit",
+      "conclusion": "The Lean convergence clause gives the survival probability in the frozen display with the same weak inequality and the same power of the row count in the denominator.",
+      "definitions": "The tail event means the threshold is at most the descent. The limit tail uses the binomial coefficient with upper index threshold plus rows minus one and lower index rows minus one, multiplied by the inverse row count to the threshold power.",
+      "dependencies": "The clause uses real convergence of the cardinality ratios and the explicit limit tail definition. The pinned Trureturing result proves this part of the limiting law.",
+      "hypotheses": "There are at least two rows. Positive widths give the uniform distributions in the statement. The threshold ranges over all natural numbers without a finite-width constraint.",
+      "nonvacuity": "Uniform sampling has a positive denominator at positive width. At widths at least a fixed threshold a row-major tableau realizes the survival event.",
+      "quantifiers": "The row count is fixed first. For each natural threshold independently, the width tends to infinity along the natural numbers.",
+      "scope_and_credit": "The survival limit expresses the law requested in Question Fifteen. Niu states the three-row point law and asks for the general law. Trureturing supplies the explicit general survival limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At threshold zero the multiplier makes the limiting mass zero. Positive-width tableaux cannot have zero first descent. At two rows the lower binomial index is zero.",
+      "clause": "point-limit",
+      "conclusion": "The frozen display and Lean give the same point law. For three rows the numerator specializes to the threshold times the threshold plus two, matching equation Five of Theorem Four.",
+      "definitions": "The point event is equality of the descent and the threshold. The limit mass is the threshold times the binomial coefficient with upper index threshold plus rows minus one and lower index rows minus two, divided by the row count to the power threshold plus one.",
+      "dependencies": "The equality event uses the same uniform cardinality ratio and descent statistic as the tail. The frozen limit mass and the pinned analytic limit mass have the same expression.",
+      "hypotheses": "The uniform measure is taken on positive-width tableaux of the fixed row count. There is no need to exclude zero or impose any extra hypothesis on the threshold.",
+      "nonvacuity": "The distribution is defined on a nonempty tableau set at every positive width. For instance the point event at threshold one is realized by the column-major tableau.",
+      "quantifiers": "For every fixed row count at least two and each fixed natural threshold, the point probability converges as the natural width goes to infinity.",
+      "scope_and_credit": "Niu's Theorem Four proves the three-row specialization. The formula for every fixed row count is the positive result proved by the pinned Trureturing declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-index term vanishes, so beginning at zero agrees with summing over positive indices as in the three-row theorem.",
+      "clause": "normalization",
+      "conclusion": "The sum of all limiting point masses is one, which makes the displayed law a probability distribution.",
+      "definitions": "HasSum applied to the limit mass as a real-valued function on the natural numbers asserts convergence of the mass series to one.",
+      "dependencies": "The clause uses the explicit real-valued limit mass and the ordinary natural-index series encoded by HasSum. The pinned theorem provides the summation clause directly.",
+      "hypotheses": "The same fixed row count is at least two, so its positive real cast is a valid denominator. The mass formula and index domain are identical in both languages and in Lean.",
+      "nonvacuity": "The summation is genuinely infinite and uses the specified nonnegative real masses. At threshold one the mass is positive for each admissible row count.",
+      "quantifiers": "For each fixed admissible row count the sum runs over all natural thresholds, with no width or further threshold parameter in the sum assertion.",
+      "scope_and_credit": "The normalization is part of giving the first-descent law. Niu includes it for three rows and the pinned Trureturing result covers all the fixed row counts in this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At three rows the limit is twenty-seven over sixty-four as in equation Six of Theorem Four. At width one the entry in question is two and the event is empty, which is compatible with a limit at infinite width.",
+      "clause": "odd-entry-limit",
+      "conclusion": "The limit is the row count divided by the row count plus one, raised to the row count. The real numerator and denominator and the natural exponent have these exact values in Lean.",
+      "definitions": "The Lean event tests oddness after adding one to the zero-based descent label. This is the parity of the one-based entry in row two and column one.",
+      "dependencies": "The event uses the same uniform measure and tableau definition as the other clauses. The pinned general theorem supplies the convergence of this probability independently of any local proof submission.",
+      "hypotheses": "The row count is at least two and the positive-width tableau is uniform. The same eventual positive widths apply as for the distribution clauses.",
+      "nonvacuity": "At width two a row-major tableau has the entry three in the specified cell for any admissible row count. Hence the parity event can occur in the uniform model.",
+      "quantifiers": "For each fixed admissible row count the width alone tends to infinity. There is no free or universally quantified threshold in the odd-entry assertion.",
+      "scope_and_credit": "This is the second explicit ask of Niu's Question Fifteen. The unrestricted-shape constant on page three concerns a different sample space. Niu provides the three-row value and Trureturing provides the general formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59c56da11fde4acba54902031484ba995e8abeaaf29962c5be9012f873af5ad2",
+  "repository": "lean4human/L4H-20261210-081926-CE17-NiuRectangularTableauxQuestion15",
+  "reviewer_operation": "site-review-VbHQCYvyQegIPTyF9y9K3WjT2l9o4zIJuKQdnJKjsk8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen mathematical text states both asks of Niu's Question Fifteen on page eleven. The positive-width standard tableau model and the second-row first-column convention give the same first descent and one-based parity event as in the paper. For each fixed row count the two explicit limits and the normalized masses specify the law, and the fourth conjunct gives the parity constant. The extra natural width zero is a total extension outside the asymptotic range. The frozen target is the positive assertion corresponding to the full question, with no additional claim about unrestricted shapes or the separately numbered questions.",
+  "source_digest": "0c8f50ccfa1262301f8653953dcb272a9b142f5b08d507071cabfc1743e0a802",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该结果给出首次下降的极限分布和第二行第一列为奇数的极限概率随行数的变化。"
         }
       },
+      "review": {
+        "boundary_cases": "At width zero the descent is extended by zero for totality. At threshold zero the survival limit is one and the point mass is zero. Two rows are the smallest included shape family.",
+        "correspondence": {
+          "conclusion": "The four conjuncts give the survival limit and the point limit at each natural threshold, normalization of the limiting law and the odd-entry probability limit.",
+          "correspondence": "The tail inequality, mass equality and oddness of the one-based entry agree with the manuscript. At three rows the point masses, normalization and parity probability agree with Niu's Theorem Four.",
+          "definitions": "The standard labeling, zero-based first descent and cardinality ratios represent uniform standard tableaux of the positive-width rectangle and the first entry of the second row.",
+          "hypotheses": "Rows and widths are integers in the displayed problem. A natural offset represents every fixed row count at least two, and the limit along natural widths only depends on positive widths.",
+          "reviewer": "site-review-VbHQCYvyQegIPTyF9y9K3WjT2l9o4zIJuKQdnJKjsk8",
+          "scope": "Question Fifteen is the full fixed-row question. The one-row case is empty, the unrestricted-shape result is comparison context and the neighboring recurrence and restricted-run questions are separate.",
+          "source_statement": "Section Seven, Question Fifteen, on page eleven of Tong Niu's fixed first arXiv version asks for the limiting first-descent law and the parity constant for a fixed number of rows."
+        },
+        "dependencies": "The frozen target uses Mathlib orders, equivalences, cardinalities, real limits and series. The separately cited Trureturing theorem supplies the full positive solution.",
+        "domains": "The natural width and threshold domains, a finite tableau type at each width and real-valued probabilities match the question about fixed positive-width rectangles.",
+        "evidence": {
+          "audit_sha256": "528316d0f4bb8591f48afc9c92bfdda5012d1ec2864c06f7ad0fe04e20bf2419",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59c56da11fde4acba54902031484ba995e8abeaaf29962c5be9012f873af5ad2"
+        },
+        "nonvacuity": "For every positive width a row-major filling lies in the finite standard tableau type, so its uniform distribution has a positive denominator.",
+        "preparer": "site-publication-ec2500b05cb7780378b1dacd32507abfc07024da",
+        "reviewer": "site-review-VbHQCYvyQegIPTyF9y9K3WjT2l9o4zIJuKQdnJKjsk8",
+        "source_sha256": "0c8f50ccfa1262301f8653953dcb272a9b142f5b08d507071cabfc1743e0a802",
+        "target_digest": "89d3ec150f9d183724df17f7fcc0c3fc6216783308d04a3422fb429bdd477480"
+      },
       "source": {
         "authors": [
           "Tong Niu"
@@ -34,7 +58,7 @@
         "revision": "ec2500b05cb7780378b1dacd32507abfc07024da",
         "sha256": "0c8f50ccfa1262301f8653953dcb272a9b142f5b08d507071cabfc1743e0a802"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89d3ec150f9d183724df17f7fcc0c3fc6216783308d04a3422fb429bdd477480"
     }
   }

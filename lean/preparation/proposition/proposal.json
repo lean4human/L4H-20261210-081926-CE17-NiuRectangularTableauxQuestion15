@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $K\\ge 2$. For each integer $n\\ge 1$, choose $T$ uniformly from the standard Young tableaux of shape $(n^K)$, with $K$ rows of length $n$. Such a tableau uses each of $1,\\ldots,Kn$ once and increases strictly along rows and down columns. Rows and columns are numbered starting at $1$. The first descent is $D_n=T(2,1)-1$.",
+      "id": "uniform-tableaux",
+      "lean_fragment": "def NiuQ15Target.Cell (k n : ℕ) :=\n  {p : Fin (k + 2) × ℕ // p.2 < n}\n\ninstance (k n : ℕ) : PartialOrder (NiuQ15Target.Cell k n) :=\n  inferInstanceAs (PartialOrder {p : Fin (k + 2) × ℕ // p.2 < n})\n\n/-- A standard tableau is a strictly increasing bijective zero-based labeling. -/\ndef NiuQ15Target.Tableau (k n : ℕ) :=\n  {e : NiuQ15Target.Cell k n ≃ Fin (∑ _row : Fin (k + 2), n) // StrictMono e}\n\n/-- The zero-based label in row two, column one, extended by zero at width zero. -/\ndef NiuQ15Target.descent (k n : ℕ) (t : NiuQ15Target.Tableau k n) : ℕ :=\n  if hn : 0 < n then (t.1 ⟨(1, 0), hn⟩).val else 0\n\nnoncomputable def NiuQ15Target.eventProbability {α : Type*} (event : α → Prop) : ℝ :=\n  (Nat.card {t : α // event t} : ℝ) / (Nat.card α : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first descent is $D_n=T(2,1)-1$.",
+      "id": "first-descent",
+      "lean_fragment": "def NiuQ15Target.descent (k n : ℕ) (t : NiuQ15Target.Tableau k n) : ℕ :=\n  if hn : 0 < n then (t.1 ⟨(1, 0), hn⟩).val else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every fixed $K\\ge 2$ and every integer $r\\ge 0$,\n\n$$\\lim_{n\\to\\infty}\\Pr(D_n\\ge r)=\\frac{\\binom{r+K-1}{K-1}}{K^r},\\qquad \\lim_{n\\to\\infty}\\Pr(D_n=r)=p_K(r)=\\frac{r\\binom{r+K-1}{K-2}}{K^{r+1}}.$$",
+      "id": "tail-limit",
+      "lean_fragment": "(∀ r, Tendsto (fun n => NiuQ15Target.tailProbability k n r) atTop\n      (𝓝 (NiuQ15Target.limitTail (k + 2) r))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\Pr(D_n\\ge r)=\\frac{\\binom{r+K-1}{K-1}}{K^r},\\qquad \\lim_{n\\to\\infty}\\Pr(D_n=r)=p_K(r)=\\frac{r\\binom{r+K-1}{K-2}}{K^{r+1}}.$$",
+      "id": "point-limit",
+      "lean_fragment": "(∀ r, Tendsto (fun n => NiuQ15Target.pointProbability k n r) atTop\n      (𝓝 (NiuQ15Target.limitMass (k + 2) r))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The point masses satisfy $\\sum_{r=0}^{\\infty}p_K(r)=1$.",
+      "id": "normalization",
+      "lean_fragment": "HasSum (NiuQ15Target.limitMass (k + 2)) 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show also that for each fixed $K\\ge 2$,\n\n$$\\lim_{n\\to\\infty}\\Pr\\bigl(T(2,1)\\text{ is odd}\\bigr)=\\left(\\frac{K}{K+1}\\right)^K.$$",
+      "id": "odd-entry-limit",
+      "lean_fragment": "Tendsto (NiuQ15Target.oddEntryProbability k) atTop\n      (𝓝 ((((k : ℝ) + 2) / ((k : ℝ) + 3)) ^ (k + 2)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec2500b05cb7780378b1dacd32507abfc07024da",
+  "reading": {
+    "en": {
+      "contribution": "The target states the limiting tail probabilities and point masses for each fixed row count of at least two. It also states that the masses sum to one and that the odd-entry probability tends to the ratio of the row count to one more than the row count, raised to the row count.",
+      "credit": "Tong Niu posed Question Fifteen in Section Seven and proved the three-row point law, normalization and odd-entry limit in Theorem Four. The Trureturing team formalized the full fixed-row result in its cited Lean theorem.",
+      "motivation": "Tong Niu asked how fixing the number of rows of a rectangular standard Young tableau affects the first descent and the probability that the first entry of the second row is odd in the limit as the width increases.",
+      "statement": "Prove that for every fixed $K\\ge 2$ and every integer $r\\ge 0$,\n\n$$\\lim_{n\\to\\infty}\\Pr(D_n\\ge r)=\\frac{\\binom{r+K-1}{K-1}}{K^r},\\qquad \\lim_{n\\to\\infty}\\Pr(D_n=r)=p_K(r)=\\frac{r\\binom{r+K-1}{K-2}}{K^{r+1}}.$$\n\nThe point masses satisfy $\\sum_{r=0}^{\\infty}p_K(r)=1$. Show also that for each fixed $K\\ge 2$,\n\n$$\\lim_{n\\to\\infty}\\Pr\\bigl(T(2,1)\\text{ is odd}\\bigr)=\\left(\\frac{K}{K+1}\\right)^K.$$",
+      "title": "Niu's Question 15 on first descents in rectangular standard Young tableaux"
+    },
+    "zh": {
+      "contribution": "冻结命题给出每个至少为二的固定行数下首次下降的极限尾概率和点概率，并断言点概率之和为一。奇数格值概率的极限是用行数除以行数加一所得比值的行数次幂。",
+      "credit": "Tong Niu 在第七节提出第十五题，并在定理四证明三行时的点概率极限、归一化和奇数格值概率极限。Trureturing 团队在所引的 Lean 定理中形式化了所有固定行数的完整结果。",
+      "motivation": "Tong Niu 提问，当矩形标准杨表的行数固定而宽度趋于无穷时，首次下降的分布以及第二行第一列为奇数的概率如何随行数变化。",
+      "statement": "证明对每个固定的 $K\\ge 2$ 和每个整数 $r\\ge 0$，均有\n\n$$\\lim_{n\\to\\infty}\\Pr(D_n\\ge r)=\\frac{\\binom{r+K-1}{K-1}}{K^r},\\qquad \\lim_{n\\to\\infty}\\Pr(D_n=r)=p_K(r)=\\frac{r\\binom{r+K-1}{K-2}}{K^{r+1}}.$$\n\n极限概率质量满足 $\\sum_{r=0}^{\\infty}p_K(r)=1$。再证明对每个固定的 $K\\ge 2$，均有\n\n$$\\lim_{n\\to\\infty}\\Pr\\bigl(T(2,1)\\text{ 为奇数}\\bigr)=\\left(\\frac{K}{K+1}\\right)^K.$$",
+      "title": "Niu 第 15 题：矩形标准杨表的首次下降"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081926-CE17-NiuRectangularTableauxQuestion15",
+  "review_scope": {
+    "boundary_cases": "At width zero the descent is extended by zero for totality. At threshold zero the survival limit is one and the point mass is zero. Two rows are the smallest included shape family.",
+    "correspondence": {
+      "conclusion": "The four conjuncts give the survival limit and the point limit at each natural threshold, normalization of the limiting law and the odd-entry probability limit.",
+      "correspondence": "The tail inequality, mass equality and oddness of the one-based entry agree with the manuscript. At three rows the point masses, normalization and parity probability agree with Niu's Theorem Four.",
+      "definitions": "The standard labeling, zero-based first descent and cardinality ratios represent uniform standard tableaux of the positive-width rectangle and the first entry of the second row.",
+      "hypotheses": "Rows and widths are integers in the displayed problem. A natural offset represents every fixed row count at least two, and the limit along natural widths only depends on positive widths.",
+      "reviewer": "site-review-VbHQCYvyQegIPTyF9y9K3WjT2l9o4zIJuKQdnJKjsk8",
+      "scope": "Question Fifteen is the full fixed-row question. The one-row case is empty, the unrestricted-shape result is comparison context and the neighboring recurrence and restricted-run questions are separate.",
+      "source_statement": "Section Seven, Question Fifteen, on page eleven of Tong Niu's fixed first arXiv version asks for the limiting first-descent law and the parity constant for a fixed number of rows."
+    },
+    "dependencies": "The frozen target uses Mathlib orders, equivalences, cardinalities, real limits and series. The separately cited Trureturing theorem supplies the full positive solution.",
+    "domains": "The natural width and threshold domains, a finite tableau type at each width and real-valued probabilities match the question about fixed positive-width rectangles.",
+    "nonvacuity": "For every positive width a row-major filling lies in the finite standard tableau type, so its uniform distribution has a positive denominator.",
+    "preparer": "site-publication-ec2500b05cb7780378b1dacd32507abfc07024da",
+    "reviewer": "site-review-VbHQCYvyQegIPTyF9y9K3WjT2l9o4zIJuKQdnJKjsk8",
+    "source_sha256": "0c8f50ccfa1262301f8653953dcb272a9b142f5b08d507071cabfc1743e0a802",
+    "target_digest": "89d3ec150f9d183724df17f7fcc0c3fc6216783308d04a3422fb429bdd477480"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tong Niu"
+    ],
+    "locator": "Section 7, Question 15, printed and PDF p. 11.",
+    "path": "README.md",
+    "prior_credit": "Tong Niu posed Question 15 and proved the three-row specialization of the point law, normalization and odd-entry limit in Theorem 4. The TrureTuring team formalized the full fixed-row result as NiuQ15.rectangleQuestion15 at the cited revision.",
+    "revision": "ec2500b05cb7780378b1dacd32507abfc07024da",
+    "sha256": "0c8f50ccfa1262301f8653953dcb272a9b142f5b08d507071cabfc1743e0a802"
+  },
+  "source_digest": "0c8f50ccfa1262301f8653953dcb272a9b142f5b08d507071cabfc1743e0a802",
+  "sources": {
+    "README.md": {
+      "sha256": "0c8f50ccfa1262301f8653953dcb272a9b142f5b08d507071cabfc1743e0a802"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- Cells of a rectangle with k + 2 rows and width n, in coordinate order. -/\ndef NiuQ15Target.Cell (k n : ℕ) :=\n  {p : Fin (k + 2) × ℕ // p.2 < n}\n\ninstance (k n : ℕ) : PartialOrder (NiuQ15Target.Cell k n) :=\n  inferInstanceAs (PartialOrder {p : Fin (k + 2) × ℕ // p.2 < n})\n\n/-- A standard tableau is a strictly increasing bijective zero-based labeling. -/\ndef NiuQ15Target.Tableau (k n : ℕ) :=\n  {e : NiuQ15Target.Cell k n ≃ Fin (∑ _row : Fin (k + 2), n) // StrictMono e}\n\n/-- The zero-based label in row two, column one, extended by zero at width zero. -/\ndef NiuQ15Target.descent (k n : ℕ) (t : NiuQ15Target.Tableau k n) : ℕ :=\n  if hn : 0 < n then (t.1 ⟨(1, 0), hn⟩).val else 0\n\nnoncomputable def NiuQ15Target.eventProbability {α : Type*} (event : α → Prop) : ℝ :=\n  (Nat.card {t : α // event t} : ℝ) / (Nat.card α : ℝ)\n\nnoncomputable def NiuQ15Target.tailProbability (k n r : ℕ) : ℝ :=\n  NiuQ15Target.eventProbability fun t : NiuQ15Target.Tableau k n =>\n    r ≤ NiuQ15Target.descent k n t\n\nnoncomputable def NiuQ15Target.pointProbability (k n r : ℕ) : ℝ :=\n  NiuQ15Target.eventProbability fun t : NiuQ15Target.Tableau k n =>\n    NiuQ15Target.descent k n t = r\n\nnoncomputable def NiuQ15Target.oddEntryProbability (k n : ℕ) : ℝ :=\n  NiuQ15Target.eventProbability fun t : NiuQ15Target.Tableau k n =>\n    Odd (NiuQ15Target.descent k n t + 1)\n\nnoncomputable def NiuQ15Target.limitTail (K r : ℕ) : ℝ :=\n  ((r + (K - 1)).choose (K - 1) : ℝ) * ((K : ℝ)⁻¹) ^ r\n\nnoncomputable def NiuQ15Target.limitMass (K r : ℕ) : ℝ :=\n  (r : ℝ) * ((r + (K - 1)).choose (K - 2) : ℝ) / (K : ℝ) ^ (r + 1)\n\n/-- Niu's Question 15 for every fixed row count k + 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (∀ r, Tendsto (fun n => NiuQ15Target.tailProbability k n r) atTop\n      (𝓝 (NiuQ15Target.limitTail (k + 2) r))) ∧\n    (∀ r, Tendsto (fun n => NiuQ15Target.pointProbability k n r) atTop\n      (𝓝 (NiuQ15Target.limitMass (k + 2) r))) ∧\n    HasSum (NiuQ15Target.limitMass (k + 2)) 1 ∧\n    Tendsto (NiuQ15Target.oddEntryProbability k) atTop\n      (𝓝 ((((k : ℝ) + 2) / ((k : ℝ) + 3)) ^ (k + 2)))\n",
+    "state": "preparing",
+    "target_digest": "89d3ec150f9d183724df17f7fcc0c3fc6216783308d04a3422fb429bdd477480"
+  },
+  "target_id": "proposition"
+}
