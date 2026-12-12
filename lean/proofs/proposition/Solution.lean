@@ -9,14 +9,18 @@ private theorem niuQ15_eventProbability_eq {α : Type*} [Fintype α] (event : α
   unfold NiuQ15Target.eventProbability NiuQ15.eventProbability
   rw [card_eq]
 
-private theorem niuQ15_tailProbability_eq (k n r : ℕ) :
-    NiuQ15Target.tailProbability k n r = NiuQ15.rectangleTailProbability k n r := by
+private theorem niuQ15_tailProbability_eq (k r : ℕ) :
+    (fun n => NiuQ15Target.tailProbability k n r) =
+      (fun n => NiuQ15.rectangleTailProbability k n r) := by
+  funext n
   unfold NiuQ15Target.tailProbability NiuQ15.rectangleTailProbability
   exact niuQ15_eventProbability_eq (fun t : NiuQ15.StandardTableau (NiuQ15.rectangle (k + 1) n) =>
     r ≤ NiuQ15.rectangleDescent k n t)
 
-private theorem niuQ15_pointProbability_eq (k n r : ℕ) :
-    NiuQ15Target.pointProbability k n r = NiuQ15.rectanglePointProbability k n r := by
+private theorem niuQ15_pointProbability_eq (k r : ℕ) :
+    (fun n => NiuQ15Target.pointProbability k n r) =
+      (fun n => NiuQ15.rectanglePointProbability k n r) := by
+  funext n
   unfold NiuQ15Target.pointProbability NiuQ15.rectanglePointProbability
   exact niuQ15_eventProbability_eq (fun t : NiuQ15.StandardTableau (NiuQ15.rectangle (k + 1) n) =>
     NiuQ15.rectangleDescent k n t = r)
@@ -28,12 +32,34 @@ private theorem niuQ15_oddEntryProbability_eq (k : ℕ) :
   exact niuQ15_eventProbability_eq (fun t : NiuQ15.StandardTableau (NiuQ15.rectangle (k + 1) n) =>
     Odd (NiuQ15.rectangleDescent k n t + 1))
 
+namespace NiuQ15
+
+open Analytic
+
+private theorem targetLimitTail_eq (k r : ℕ) :
+    NiuQ15Target.limitTail (k + 2) r = limitTail (k + 2) r := by
+  first
+  | rfl
+  | simp only [NiuQ15Target.limitTail, limitTail, tailCoefficient, div_eq_mul_inv, inv_pow]
+
+private theorem targetLimitMass_eq (k : ℕ) :
+    NiuQ15Target.limitMass (k + 2) = limitMass (k + 2) := by
+  funext r
+  rfl
+
+end NiuQ15
+
 theorem wishpool_solution : wishpool_target_prop := by
   intro k
   obtain ⟨tail, point, mass, oddEntry⟩ := NiuQ15.rectangleQuestion15 k
-  refine ⟨?_, ?_, mass, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro r
-    simpa only [niuQ15_tailProbability_eq] using tail r
+    rw [niuQ15_tailProbability_eq k r, NiuQ15.targetLimitTail_eq k r]
+    exact tail r
   · intro r
-    simpa only [niuQ15_pointProbability_eq] using point r
-  · simpa only [niuQ15_oddEntryProbability_eq] using oddEntry
+    rw [niuQ15_pointProbability_eq k r, NiuQ15.targetLimitMass_eq k]
+    exact point r
+  · rw [NiuQ15.targetLimitMass_eq k]
+    exact mass
+  · rw [niuQ15_oddEntryProbability_eq k]
+    exact oddEntry
